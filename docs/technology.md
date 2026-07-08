@@ -1,34 +1,57 @@
-# Technology
+# Technology Stack
 
-## Frontend
+## Overview
 
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap
+KruyMo เป็นเว็บไซต์ต้นแบบ (Prototype) สำหรับระบบเช่าชุดครุยออนไลน์ พัฒนาเพื่อแสดงแนวคิดการทำงานของระบบ โดยใช้เทคโนโลยีฝั่ง Frontend เป็นหลัก และใช้ข้อมูลจำลอง (Mock Data) ที่จัดเก็บภายในเครื่อง (localhost) ยังไม่มีการเชื่อมต่อฐานข้อมูลจริง
 
-## Backend
+---
 
-- PHP
+# Frontend Technologies
 
-## Database
+| Technology       | Purpose                                       |
+| ---------------- | --------------------------------------------- |
+| HTML5            | โครงสร้างของหน้าเว็บไซต์                      |
+| CSS3             | ออกแบบและตกแต่งหน้าตาเว็บไซต์                 |
+| JavaScript (ES6) | จัดการการทำงานของระบบและการโต้ตอบกับผู้ใช้งาน |
 
-- MySQL
+---
 
-## Development Tools
+# Development Environment
 
-- Visual Studio Code
-- Git
-- GitHub
-- SourceTree
+| Tool               | Purpose                                  |
+| ------------------ | ---------------------------------------- |
+| Visual Studio Code | ใช้พัฒนาเว็บไซต์                         |
+| Live Server        | ใช้รันเว็บไซต์บน localhost               |
+| Git                | จัดการเวอร์ชันของโครงงาน                 |
+| GitHub             | จัดเก็บ Source Code และเอกสาร            |
+| SourceTree         | จัดการ Git ผ่านส่วนติดต่อแบบกราฟิก (GUI) |
 
-## Documentation
+---
+
+# Data Management
+
+ปัจจุบันระบบใช้ข้อมูลจำลอง (Mock Data) สำหรับทดสอบการทำงานของเว็บไซต์ โดยยังไม่มีการเชื่อมต่อฐานข้อมูลจริง ข้อมูลต่าง ๆ ถูกเก็บและเรียกใช้งานภายในเครื่องผ่านการรันบน localhost เพื่อใช้ในการพัฒนาและทดสอบระบบต้นแบบ
+
+---
+
+# Documentation Tools
 
 - Markdown
-- Mermaid
 - GitHub Pages
+- Mermaid Diagram
 
-## Version Control
+---
 
-ใช้ Git และ GitHub สำหรับควบคุมเวอร์ชันของโครงงาน
-และติดตามประวัติการพัฒนา
+# Version Control
+
+Git และ GitHub ถูกใช้สำหรับจัดการเวอร์ชันของโครงงาน ทำให้สามารถติดตามการเปลี่ยนแปลงของไฟล์ แก้ไขข้อผิดพลาด และทำงานร่วมกันได้อย่างมีประสิทธิภาพ
+
+---
+
+# Advantages of Selected Technologies
+
+- HTML5 รองรับโครงสร้างเว็บไซต์ตามมาตรฐาน
+- CSS3 ช่วยออกแบบหน้าตาเว็บไซต์ให้สวยงามและรองรับ Responsive Design
+- JavaScript เพิ่มความสามารถในการโต้ตอบกับผู้ใช้งานและจัดการการทำงานของหน้าเว็บ
+- Git และ GitHub ช่วยติดตามประวัติการพัฒนาโครงงาน
+- Live Server ช่วยให้สามารถทดสอบเว็บไซต์บน localhost ได้อย่างสะดวกและรวดเร็ว
