@@ -2,64 +2,68 @@
 
 ## Overview
 
-KruyMo เป็นเว็บไซต์ต้นแบบ (Prototype) สำหรับระบบเช่าชุดครุยออนไลน์ พัฒนาด้วย HTML, CSS และ JavaScript โดยทำงานบน localhost และใช้ Mock Data สำหรับจำลองข้อมูลของระบบ ยังไม่มีการเชื่อมต่อฐานข้อมูลจริง
+KruyMo เป็นเว็บไซต์ต้นแบบ (Prototype) สำหรับระบบเช่าชุดครุยออนไลน์ พัฒนาด้วย HTML, CSS และ JavaScript โดยทำงานบน localhost และใช้ Mock Data สำหรับจำลองข้อมูลของระบบ ยังไม่มีการเชื่อมต่อฐานข้อมูลจริง ระบบถูกออกแบบให้แยกส่วนการทำงานระหว่างผู้ใช้งาน ส่วนติดต่อผู้ใช้ (Frontend) และข้อมูลจำลอง เพื่อให้ง่ายต่อการพัฒนาและสามารถต่อยอดเชื่อมต่อฐานข้อมูลจริงในอนาคต
 
 ---
 
 # System Architecture Diagram
 
 ```mermaid
-flowchart LR
+flowchart TB
 
-    A[Customer]
-    B[Administrator]
+    Customer([Customer])
+    Admin([Administrator])
 
-    A --> C[Web Browser]
-    B --> C
+    Browser[Web Browser]
 
-    C --> D[HTML]
-    C --> E[CSS]
-    C --> F[JavaScript]
+    subgraph Frontend
+        HTML[HTML]
+        CSS[CSS]
+        JS[JavaScript]
+    end
 
-    F --> G[Mock Data]
+    Mock[(Mock Data)]
 
-    G --> H[Search Graduation Gown]
-    G --> I[Booking Information]
-    G --> J[Rental Status]
-    G --> K[Member Information]
+    Customer --> Browser
+    Admin --> Browser
+
+    Browser --> HTML
+    Browser --> CSS
+    Browser --> JS
+
+    JS <--> Mock
 ```
 
 ---
 
 # Component Description
 
-| Component              | Description                    |
-| ---------------------- | ------------------------------ |
-| Customer               | ผู้ใช้งานที่ค้นหาและจองชุดครุย |
-| Administrator          | ผู้ดูแลระบบ                    |
-| Web Browser            | เว็บเบราว์เซอร์ที่ใช้เปิดระบบ  |
-| HTML                   | โครงสร้างของเว็บไซต์           |
-| CSS                    | การออกแบบและตกแต่งหน้าเว็บไซต์ |
-| JavaScript             | จัดการการทำงานของระบบ          |
-| Mock Data              | ข้อมูลจำลองสำหรับการทดสอบ      |
-| Search Graduation Gown | ข้อมูลชุดครุย                  |
-| Booking Information    | ข้อมูลการจอง                   |
-| Rental Status          | สถานะการเช่า                   |
-| Member Information     | ข้อมูลสมาชิก                   |
+| Component     | Description                                 |
+| ------------- | ------------------------------------------- |
+| Customer      | ผู้ใช้งานที่ค้นหาและจองชุดครุย              |
+| Administrator | ผู้ดูแลระบบที่จัดการข้อมูลภายในระบบ         |
+| Web Browser   | โปรแกรมเว็บเบราว์เซอร์ที่ใช้เข้าถึงเว็บไซต์ |
+| HTML          | ใช้สร้างโครงสร้างของหน้าเว็บไซต์            |
+| CSS           | ใช้ออกแบบและตกแต่งส่วนติดต่อผู้ใช้งาน       |
+| JavaScript    | ควบคุมการทำงานและการโต้ตอบของระบบ           |
+| Mock Data     | ข้อมูลจำลองที่ใช้ทดสอบการทำงานของระบบ       |
 
 ---
 
 # System Architecture Description
 
-การทำงานของระบบเริ่มจากผู้ใช้งานหรือผู้ดูแลระบบเข้าสู่เว็บไซต์ผ่าน Web Browser จากนั้นเว็บไซต์จะโหลดโครงสร้างด้วย HTML ตกแต่งด้วย CSS และใช้ JavaScript ในการควบคุมการทำงานของระบบ
+ระบบ KruyMo แบ่งการทำงานออกเป็น 3 ส่วนหลัก ได้แก่ ผู้ใช้งาน (Customer และ Administrator) ส่วนติดต่อผู้ใช้ (Frontend) และข้อมูลจำลอง (Mock Data)
 
-JavaScript จะดึงข้อมูลจาก Mock Data ซึ่งเป็นข้อมูลจำลองภายในโปรเจกต์ เพื่อแสดงข้อมูลชุดครุย รายการจอง สถานะการเช่า และข้อมูลสมาชิก โดยในเวอร์ชันปัจจุบันยังไม่มีการเชื่อมต่อฐานข้อมูลจริง
+ผู้ใช้งานเข้าถึงระบบผ่าน Web Browser ซึ่งทำหน้าที่แสดงผลเว็บไซต์ที่พัฒนาด้วย HTML และ CSS ส่วน JavaScript ทำหน้าที่ควบคุมการทำงานของระบบและเรียกใช้ข้อมูลจาก Mock Data เพื่อแสดงข้อมูลชุดครุย รายการจอง และสถานะการเช่า
+
+เนื่องจากโครงงานอยู่ในขั้น Prototype ระบบจึงยังไม่ได้เชื่อมต่อฐานข้อมูลจริง โดยใช้ Mock Data สำหรับการพัฒนาและทดสอบการทำงานบน localhost
 
 ---
 
 # Advantages
 
-- โครงสร้างระบบเรียบง่าย
-- เหมาะสำหรับการพัฒนา Prototype
-- สามารถต่อยอดเชื่อมต่อ Database ได้ในอนาคต
-- ง่ายต่อการพัฒนาและทดสอบบน localhost
+- โครงสร้างระบบเรียบง่ายและเข้าใจได้ง่าย
+- เหมาะสำหรับการพัฒนาเว็บไซต์ต้นแบบ (Prototype)
+- ง่ายต่อการทดสอบและแก้ไขระบบบน localhost
+- สามารถต่อยอดเชื่อมต่อฐานข้อมูลและ Backend ได้ในอนาคต
+- แยกหน้าที่ของแต่ละองค์ประกอบอย่างชัดเจน ทำให้ง่ายต่อการพัฒนาระบบในระยะต่อไป
